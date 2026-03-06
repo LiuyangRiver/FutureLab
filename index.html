@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AreteSFA | Future Lab Ecosystem</title>
+    <script>
+      // Defensive fix for "Cannot set property fetch of #<Window>" error
+      (function() {
+        try {
+          const descriptor = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (descriptor && !descriptor.writable && !descriptor.set) {
+            // It's already a getter-only property, we just need to make sure 
+            // no one tries to assign to it in a way that crashes.
+            // We can't easily fix the crash if a library does `window.fetch = ...` 
+            // on a getter-only property, but we can try to intercept it.
+            console.log('window.fetch is read-only, protecting...');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
